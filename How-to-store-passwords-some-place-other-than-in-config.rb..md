@@ -1,3 +1,5 @@
+MacOS X users, also see https://github.com/tvaughan/middleman-deploy/issues/22#issuecomment-18701276
+
 Add one of these methods to `config.rb`:
 
 Method 1:
