@@ -1,19 +1,17 @@
-# SFTP
+For example, `~/.ssh/config` should have an entry like:
 
-Configure your SSH certificate in ``~/.ssh/config``:
+```
+Host sftp.example.com
+    User tvaughan # This is the username on the **remote host**.
+    IdentityFile ~/.ssh/example.pem
+```
 
-    Host target-hostname.com
-      User ssh-username
-      IdentityFile ~/.ssh/certificate-file
+and `config.rb` should have a deploy block like:
 
-In your ``config.rb`` add the following configuration:
-    activate :deploy do |deploy|
-      deploy.method   = :sftp
-      deploy.host     = "target-hostname.com"
-      deploy.user     = "ssh-username"
-      deploy.path     = "/var/www/project-name/"
-
-      deploy.build_before = true
-    end
-
-``bundle exec middleman deploy`` should now build and upload your website.
+```ruby
+activate :deploy do |deploy|
+  deploy.method = :sftp
+  deploy.host = "sftp.example.com"
+  deploy.path = "/srv/www/site"
+end
+```
